@@ -39,7 +39,12 @@ builds **994 widgets**, switches tabs, drags the floating button, scrolls lists.
 
 ## Install
 
-The compiled binary ships in **`bin/uimango-mcp.exe`** (Windows x64). Source is not distributed.
+Prebuilt binaries ship in this repository. Source is not distributed.
+
+| Platform | Binary | Notes |
+|---|---|---|
+| Windows x64 | `bin/uimango-mcp.exe` | includes interactive `desktop` mode |
+| Linux x64 | `bin/uimango-mcp-linux-x86_64` | **static musl** - runs on any distro, no glibc needed |
 
 ### One-click MCP setup
 
@@ -75,15 +80,19 @@ Restart the app and approve/trust the new server.
 ## Usage
 
 ```bash
-# render once to a PNG
-./target/release/uimango-mcp.exe run samples/uimango_demo.lua 1280 720 out/demo.png
+# Windows
+bin\uimango-mcp.exe run <your-script.lua> 1280 720 out.png
 
-# interactive Win32 window, real mouse + keyboard, real time
-./target/release/uimango-mcp.exe desktop samples/aurora_panel.lua 1280 720
-
-# MCP server over stdio (what the agent uses)
-./target/release/uimango-mcp.exe
+# Linux
+chmod +x bin/uimango-mcp-linux-x86_64
+./bin/uimango-mcp-linux-x86_64 run <your-script.lua> 1280 720 out.png
 ```
+
+| Command | What it does |
+|---|---|
+| *(none)* | MCP server over stdio - what the agent talks to |
+| `run <script> [w] [h] [out.png]` | render one frame to a PNG |
+| `desktop <script> [w] [h]` | interactive window, real mouse/keyboard - **Windows only** |
 
 ## MCP tools
 
@@ -120,9 +129,10 @@ clip their children and shift them by `-scroll_x / -scroll_y`.
 ## What is in this repository
 
 ```
-bin/uimango-mcp.exe      prebuilt runtime + MCP server (Windows x64)
-install-mcp.bat          detects your AI CLIs and registers the server
-docs/screenshots/        rendered output
+bin/uimango-mcp.exe               Windows x64 binary
+bin/uimango-mcp-linux-x86_64      Linux x64 binary (static musl)
+install-mcp.bat                   detects your AI CLIs and registers the server
+docs/screenshots/                 rendered output
 README.md, LICENSE
 ```
 
@@ -137,6 +147,7 @@ Source code, build files and test harness are **not** part of this repository.
 - `setMaterial`, `playAction`, `PlayEffect`, `SetVertexData` are no-ops (no shaders, no meshes).
 - Rendering uses Windows fonts (Segoe UI / Microsoft YaHei), not the engine's bitmap fonts.
 - PNG only for assets.
+- `desktop` mode is Windows-only; on Linux use `run` or the MCP server.
 
 ## License
 
