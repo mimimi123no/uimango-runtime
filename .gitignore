@@ -1,0 +1,21 @@
+# build
+/target/
+**/*.rs.bk
+
+# python test venv
+/.venv/
+__pycache__/
+*.pyc
+
+# runtime artifacts
+/out/
+/assets/
+
+# local mod source (never commit)
+NClientModMenu.lua
+NClient_Server/
+*.zip
+*.apk
+*.ipa
+*.so
+*.dylib
