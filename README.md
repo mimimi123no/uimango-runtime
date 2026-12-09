@@ -62,20 +62,31 @@ configure, then writes the `uimango` entry into each config — backing up the o
 
 ### Manual
 
-Add to any MCP client config:
+On Linux x64, make the bundled executable runnable before configuring your MCP client. From the repository root:
+
+```bash
+chmod +x bin/uimango-mcp-linux-x86_64
+```
+
+If your MCP client uses a JSON `mcpServers` configuration, add this entry. Replace the example `command` with the absolute path to your checkout’s executable:
+
+- **Windows x64:** `C:\uimango-runtime\bin\uimango-mcp.exe`
+- **Linux x64:** `/home/you/uimango-runtime/bin/uimango-mcp-linux-x86_64`
+
+For Windows paths in JSON, escape each backslash as shown below.
 
 ```json
 {
   "mcpServers": {
     "uimango": {
-      "command": "<absolute path>/target/release/uimango-mcp.exe",
+      "command": "C:\\uimango-runtime\\bin\\uimango-mcp.exe",
       "args": []
     }
   }
 }
 ```
 
-Restart the app and approve/trust the new server.
+If your client uses a different configuration format, use the same executable path and leave the arguments empty. Restart the client and approve the new server if prompted.
 
 ## Usage
 
