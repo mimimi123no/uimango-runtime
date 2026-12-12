@@ -4,7 +4,7 @@ A PC runtime that emulates the **Blockman GO** C++ UI layer, packaged as an **MC
 agent can run Lua UI scripts, look at the rendered interface, click/drag/scroll it, and fix its own
 mistakes — without the game.
 
-Written in **Rust**. One 1.9 MB binary. No Python, no GPU, no game install.
+Written in **Rust**. One standalone binary. No Python, no GPU, no game install.
 
 ```
 Lua script (.lua)  ──►  mlua (Lua 5.4)  ──►  widget tree  ──►  tiny-skia + ab_glyph  ──►  PNG
@@ -156,7 +156,7 @@ Source code, build files and test harness are **not** part of this repository.
   ItemStack/Slot, BubbleContain, ScrollCard, ScrollableInventory, EffectViewOfObtainment,
   UrlImage). They still show an identifying frame in renders and in the hierarchy.
 - `setMaterial`, `playAction`, `PlayEffect`, `SetVertexData` are no-ops (no shaders, no meshes).
-- Rendering uses Windows fonts (Segoe UI / Microsoft YaHei), not the engine's bitmap fonts.
+- Linux includes [DejaVu Sans](docs/DejaVu-LICENSE.txt) for Latin and Vietnamese text, even on minimal systems without installed fonts. For Chinese, Japanese or Korean text, install Noto Sans CJK before starting the renderer. Windows uses Segoe UI and Microsoft YaHei when available.
 - PNG only for assets.
 - `desktop` mode is Windows-only; on Linux use `run` or the MCP server.
 
